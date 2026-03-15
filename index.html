@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Task-manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+    <div class="container"> 
+   <h1 class="title"> Task-manager </h1>
+
+   <form class="task-form"> 
+    <input type="date" class="task-date">
+    <input type="text" class="task-input" placeholder="Ваша задача"> 
+    <button type="submit">✅</button>
+   </form>
+
+   <ul class="task-list">
+   </ul>
+    </div>
+
+<button class="calendar-open">📅 </button>
+
+<div class="calendar-modal">
+  <div class="calendar-box">
+      <div id="calendar"></div>
+      <button class="calendar-close">Закрыть</button>
+  </div>
+</div>
+
+<div class="card">
+   <div class="card_block">
+        <input type="text" id="cityInput" placeholder="Проверка погоды">
+        <button id="searchBtn">🌤️</button>   
+
+                <div class="weather_info">
+            <img id="weatherIcon" src="" alt="Weather icon">
+            <h3 id="temperature">🌡--°C</h3>
+        </div>
+
+</div>
+
+
+          <script src="JS/script.js" defer></script> 
+</body>
+</html>

@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+input {
+    border: 1px solid silver ;
+    outline: 0;
+    font-size: 15px;
+    padding: 5px;
+}
+
+button {
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    font-size: 15px ;
+    background-color: white;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+     -webkit-font-smoothing: antialiased;
+    background: linear-gradient(180deg,#4f0a94 0%, #03565e 100% );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+
+.container {
+flex-basis: 470px;
+flex-shrink: 1;
+flex-grow: 0;
+margin: 0px 15px;
+background-color: white;
+color: rgb(0, 0, 0);
+border-radius: 20px;
+padding: 40px 20px;
+text-align: center;
+max-height: 230px;
+overflow: hidden;
+transition: all 3s ease;
+}
+
+.container.active {
+    max-height: 800px;
+}
+
+.task-list {
+   list-style: none; 
+  padding-left: 0;
+  margin-top: 20px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+
+.task-list li::before {
+  content: "🔵"; 
+  color: #667eea;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.task-list li.done span {
+  text-decoration: line-through;
+}
+
+.task-list li.done::before {
+  content: "🟢";
+}
+
+.calendar-open {
+      background: transparent;
+      border: none;
+    display: flex;
+    margin-bottom: 65px;
+    position: relative;
+    left: -50px;
+    font-size: 25px;
+}
+
+.calendar-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: flex-end;
+    visibility: hidden;
+}
+
+.calendar-modal.show {
+    display: flex;
+    visibility: visible;
+}
+
+.calendar-box {
+  width: min(420px, 92vw);
+  height: 100vh;
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  border-left:  1px solid #ddd;
+  overflow: auto;
+  transform: translateX(100%);
+  transition: transform 0.9s ease;
+  white-space: nowrap;
+}
+
+.calendar-modal.show .calendar-box {
+  transform: translateX(0);
+}
+
+#calendar {
+  width: 100%;}
+
+
+ .highlight{
+background: red;
+}
+
+.card {
+
+  justify-content: left;
+  font-size: 20px;
+}
+
+.card_block {
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#searchBtn {
+  font-size: 20px;
+  background-color: transparent;
+}
+
+.card {
+      display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weather_info {
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+
+
+.weather_info, #weatherIcon, #temperature {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+     transform: translateY(-10px); 
+    transition: all 0.4s ease; 
+}
+
+.card.active .weather_info,
+.card.active #temperature,
+.card.active #weatherIcon {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
